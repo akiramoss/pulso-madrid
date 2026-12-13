@@ -11,7 +11,7 @@ Cada tarea = una rama (`feat/...`) y un PR. Marca las casillas a medida que avan
 - [x] Dagster con assets y schedules (apagados)
 
 ## Fase 1 · Bronze y silver en marcha (semanas 1-2)
-- [ ] Primera ingesta real de tráfico y aire en tu máquina; revisar el XML/JSON real frente a los fixtures y ajustar los parsers si hace falta
+- [x] Primera ingesta real de tráfico y aire; parsers verificados con datos reales (ajustes: horas futuras en aire, `nivelServicio = -1`)
 - [ ] Guardar un fichero real de cada fuente como fixture nuevo en `tests/fixtures/`
 - [ ] Activar los schedules en Dagster y dejarlo corriendo 2-3 días
 - [ ] `feat/backfill-trafico`: descargar 3-6 meses del histórico de tráfico (CSV mensual) a bronze y procesar a silver
@@ -19,8 +19,9 @@ Cada tarea = una rama (`feat/...`) y un PR. Marca las casillas a medida que avan
 - [ ] `feat/data-quality`: checks de la sección de calidad en `docs/04` (empezar con asserts en Polars; luego probar Great Expectations o Pandera)
 
 ## Fase 2 · EMT y gold (semanas 3-5)
-- [ ] Registrarse en MobilityLabs, verificar los endpoints en el Swagger y hacer la primera ingesta de BiciMAD
-- [ ] `feat/silver-bicimad` y `feat/silver-emt-llegadas`
+- [x] Registrarse en MobilityLabs y primera ingesta de BiciMAD (login con email/contraseña mientras la app está en moderación)
+- [x] `feat/silver-bicimad`
+- [ ] `feat/silver-emt-llegadas`
 - [ ] `feat/relogin-emt`: renovar el token ante un 401
 - [ ] `feat/dimensiones`: ubicaciones de sensores, estaciones de aire, GTFS EMT
 - [ ] `feat/gold-trafico-aire`: cruce por distancia (haversine o H3)

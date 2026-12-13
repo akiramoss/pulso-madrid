@@ -12,6 +12,7 @@ import typer
 
 from pulso_madrid.ingest import INGESTORS
 from pulso_madrid.logging import setup_logging
+from pulso_madrid.silver import bicimad as silver_bicimad
 from pulso_madrid.silver import calidad_aire as silver_aire
 from pulso_madrid.silver import trafico as silver_trafico
 
@@ -19,7 +20,11 @@ MADRID = ZoneInfo("Europe/Madrid")
 
 app = typer.Typer(help="Pulso de Madrid: ingesta de datos de la ciudad", no_args_is_help=True)
 
-SILVER_BUILDERS = {"trafico": silver_trafico.build, "calidad_aire": silver_aire.build}
+SILVER_BUILDERS = {
+    "trafico": silver_trafico.build,
+    "calidad_aire": silver_aire.build,
+    "bicimad": silver_bicimad.build,
+}
 
 
 @app.callback()

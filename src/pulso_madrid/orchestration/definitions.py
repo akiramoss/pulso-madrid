@@ -24,6 +24,7 @@ from dagster import (
 
 from pulso_madrid.ingest import ingest_bicimad, ingest_calidad_aire, ingest_trafico
 from pulso_madrid.logging import setup_logging
+from pulso_madrid.silver import bicimad as silver_bicimad
 from pulso_madrid.silver import calidad_aire as silver_aire
 from pulso_madrid.silver import trafico as silver_trafico
 
@@ -69,6 +70,12 @@ def silver_calidad_aire_tabla(context: AssetExecutionContext) -> None:
     context.add_output_metadata({"filas": filas})
 
 
+@asset(group_name="silver", deps=[bronze_bicimad], description="Estado de BiciMAD (Delta)")
+def silver_bicimad_tabla(context: AssetExecutionContext) -> None:
+    filas = silver_bicimad.build(datetime.now(MADRID).date())
+    context.add_output_metadata({"filas": filas})
+
+
 # ---------- Jobs y schedules ----------
 job_trafico = define_asset_job("ingesta_trafico", AssetSelection.assets(bronze_trafico))
 job_aire = define_asset_job("ingesta_calidad_aire", AssetSelection.assets(bronze_calidad_aire))
@@ -97,6 +104,7 @@ defs = Definitions(
         bronze_bicimad,
         silver_trafico_tabla,
         silver_calidad_aire_tabla,
+        silver_bicimad_tabla,
     ],
     jobs=[job_trafico, job_aire, job_bicimad, job_silver],
     schedules=schedules,
