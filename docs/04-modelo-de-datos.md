@@ -46,8 +46,29 @@ data/bronze/
 
 **Clave natural**: (`codigo_estacion`, `magnitud`, `medido_en`)
 
-### `silver.bicimad_estado` (fase 2)
-`capturado_en, fecha, id_estacion, nombre, activa, bicis_disponibles, huecos_libres, total_bases, lat, lon` · clave (`id_estacion`, `capturado_en`)
+### `silver.bicimad_estado` — partición `fecha`
+Una fila por estación y captura (cada 10 min).
+
+| Columna | Tipo | Descripción |
+|---|---|---|
+| capturado_en | timestamp (Europe/Madrid) | `datetime` de la respuesta de la API |
+| fecha | string | Partición (fecha local) |
+| id_estacion | int64 | Id interno de la EMT |
+| numero, nombre, direccion | string | Identificación visible (`"5 - Fuencarral"`) |
+| tipo | string | `FIXED` (física) o `VIRTUAL` |
+| activa | bool | `activate == 1` |
+| no_disponible | bool | `no_available == 1`: fuera de servicio temporalmente |
+| bicis_disponibles | int32 | Bicis ancladas (`dock_bikes`) |
+| huecos_libres | int32 | Bases libres para dejar bici (`free_bases`) |
+| total_bases | int32 | Bases totales |
+| bases_sin_uso | int32 | `total - bicis - huecos`: averiadas, bloqueadas o reservadas |
+| reservas | int32 | `reservations_count` |
+| ocupacion_nivel | int8 | `light` de la EMT (0-3); significado exacto por confirmar en la documentación |
+| ocupacion_pct | double | `bicis / (bicis + huecos) * 100` |
+| vacia / llena | bool | Operativa y sin bicis / sin huecos (lo que importa para P3) |
+| lat, lon | double | WGS84 |
+
+**Clave natural**: (`id_estacion`, `capturado_en`)
 
 ### `silver.emt_llegadas` (fase 2)
 `capturado_en, fecha, id_parada, linea, destino, id_bus, segundos_estimados, distancia_m` · clave (`id_parada`, `id_bus`, `capturado_en`)

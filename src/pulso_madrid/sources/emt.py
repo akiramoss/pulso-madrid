@@ -91,20 +91,30 @@ class EMTClient:
 
 
 def parse_bicimad(payload: bytes) -> list[dict[str, Any]]:
-    """Una fila por estación con bicis y huecos disponibles."""
-    data = json.loads(payload).get("data", [])
+    """Una fila por estación con bicis y huecos disponibles.
+
+    `capturado_en` viene en la cabecera de la respuesta (`datetime`, hora de Madrid) y se
+    repite en cada fila para que cada estación sepa a qué instante pertenece.
+    """
+    body = json.loads(payload)
+    capturado_en = body.get("datetime")
     out = []
-    for st in data:
+    for st in body.get("data", []):
         coords = (st.get("geometry") or {}).get("coordinates") or [None, None]
         out.append(
             {
+                "capturado_en": capturado_en,
                 "id": st.get("id"),
                 "nombre": st.get("name"),
                 "numero": st.get("number"),
+                "direccion": st.get("address"),
+                "tipo": st.get("tipo_estacionPBSC"),
                 "activa": st.get("activate") == 1,
+                "no_disponible": st.get("no_available") == 1,
                 "bicis_disponibles": st.get("dock_bikes"),
                 "huecos_libres": st.get("free_bases"),
                 "total_bases": st.get("total_bases"),
+                "reservas": st.get("reservations_count"),
                 "ocupacion_nivel": st.get("light"),
                 "lon": coords[0],
                 "lat": coords[1],

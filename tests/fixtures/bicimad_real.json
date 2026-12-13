@@ -1,0 +1,142 @@
+{
+ "code": "00",
+ "description": "678 bases recovered",
+ "datetime": "2026-12-13T22:13:39.339359",
+ "data": [
+  {
+   "activate": 1,
+   "address": "Calle Fuencarral, 106",
+   "dock_bikes": 1,
+   "free_bases": 24,
+   "geofenced_capacity": 20,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.7021354,
+     40.4285212
+    ]
+   },
+   "id": 1409,
+   "light": 0,
+   "name": "5 - Fuencarral",
+   "no_available": 0,
+   "number": "5",
+   "reservations_count": 0,
+   "tipo_estacionPBSC": "FIXED",
+   "total_bases": 27,
+   "virtualDelete": false,
+   "image": "",
+   "lightNoOnTrip": 1,
+   "bikesGo": [],
+   "overflow": false
+  },
+  {
+   "activate": 1,
+   "address": "Plaza Conde Surchill, 4 ",
+   "dock_bikes": 4,
+   "free_bases": 14,
+   "geofenced_capacity": 20,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.7072537000000003,
+     40.4303223
+    ]
+   },
+   "id": 1407,
+   "image": "",
+   "light": 0,
+   "name": "3 - Plaza Conde Suchil",
+   "no_available": 0,
+   "number": "3",
+   "reservations_count": 0,
+   "tipo_estacionPBSC": "FIXED",
+   "total_bases": 19,
+   "virtualDelete": false,
+   "lightNoOnTrip": 1,
+   "bikesGo": [],
+   "overflow": false
+  },
+  {
+   "activate": 1,
+   "address": "Ronda del Sur, 4",
+   "dock_bikes": 12,
+   "free_bases": 12,
+   "geofenced_capacity": 30,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.6731049999999996,
+     40.37773
+    ]
+   },
+   "id": 2395,
+   "image": "",
+   "light": 2,
+   "name": "623 - Centro Deportivo Mpal. Entrevías",
+   "no_available": 0,
+   "number": "623",
+   "reservations_count": 0,
+   "tipo_estacionPBSC": "FIXED",
+   "total_bases": 23,
+   "virtualDelete": false,
+   "lightNoOnTrip": 0,
+   "bikesGo": [],
+   "overflow": false
+  },
+  {
+   "activate": 1,
+   "address": "Calle Conde de Romanones, 10",
+   "dock_bikes": 0,
+   "free_bases": 0,
+   "geofenced_capacity": 0,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.704953887500373,
+     40.413148899341536
+    ]
+   },
+   "id": 1444,
+   "image": "",
+   "light": 3,
+   "name": "40 - Conde de Romanones",
+   "no_available": 1,
+   "number": "40",
+   "reservations_count": 0,
+   "tipo_estacionPBSC": "FIXED",
+   "total_bases": 23,
+   "virtualDelete": false,
+   "lightNoOnTrip": 3,
+   "bikesGo": [],
+   "overflow": false
+  },
+  {
+   "activate": 1,
+   "address": "Parking Recoletos - Estación Virtual",
+   "dock_bikes": 3,
+   "free_bases": 36,
+   "geofenced_capacity": 40,
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.692336,
+     40.42047
+    ]
+   },
+   "id": 2477,
+   "image": "",
+   "light": 0,
+   "lightNoOnTrip": 1,
+   "name": "8012 - Parking Recoletos - Estación Virtual",
+   "no_available": 0,
+   "number": "8012",
+   "reservations_count": 0,
+   "tipo_estacionPBSC": "VIRTUAL",
+   "total_bases": 40,
+   "virtualDelete": false,
+   "bikesGo": [],
+   "overflow": false
+  }
+ ]
+}

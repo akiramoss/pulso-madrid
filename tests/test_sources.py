@@ -33,3 +33,11 @@ def test_bicimad_parse(fixture_bytes):
     assert rows[0]["bicis_disponibles"] == 7
     assert rows[0]["lat"] == 40.4172
     assert rows[1]["activa"] is False
+
+
+def test_bicimad_parse_real(fixture_bytes):
+    rows = emt.parse_bicimad(fixture_bytes("bicimad_real.json"))
+    assert len(rows) == 5
+    assert all(r["capturado_en"].startswith("2026-12-13T22:13") for r in rows)
+    assert rows[0]["direccion"] == "Calle Fuencarral, 106"
+    assert any(r["no_disponible"] for r in rows)

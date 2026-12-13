@@ -3,6 +3,7 @@ from datetime import UTC, date, datetime
 import polars as pl
 
 from pulso_madrid.bronze import BronzeWriter
+from pulso_madrid.silver import bicimad as silver_bicimad
 from pulso_madrid.silver import calidad_aire as silver_aire
 from pulso_madrid.silver import trafico as silver_trafico
 
@@ -64,3 +65,50 @@ def test_calidad_aire_descarta_horas_futuras_y_h24_mismo_dia():
     later = datetime(2026, 12, 14, 1, 0, tzinfo=ZoneInfo("Europe/Madrid"))
     df = silver_aire.to_dataframe(records[:2], now=later)
     assert set(df["fecha"]) == {"2026-12-13"}
+
+
+def test_silver_bicimad_con_datos_reales(settings, fixture_bytes):
+    # Fixture recortado de una respuesta real de la API (13/12/2026 22:13 hora de Madrid)
+    _seed(settings, "bicimad", fixture_bytes("bicimad_real.json"), "json")
+    assert silver_bicimad.build(date(2026, 12, 13), settings) == 5
+
+    df = pl.read_delta(str(settings.silver_dir / "bicimad_estado"))
+    fuencarral = df.filter(pl.col("nombre") == "5 - Fuencarral").row(0, named=True)
+    # La API da hora de Madrid; Delta la guarda en UTC: 22:13 Madrid == 21:13 UTC
+    from zoneinfo import ZoneInfo
+
+    assert fuencarral["capturado_en"].astimezone(ZoneInfo("Europe/Madrid")).hour == 22
+    assert fuencarral["bicis_disponibles"] == 1 and fuencarral["huecos_libres"] == 24
+    assert fuencarral["bases_sin_uso"] == 2  # 27 bases - 1 bici - 24 huecos
+    assert round(fuencarral["ocupacion_pct"], 1) == 4.0
+    assert fuencarral["vacia"] is False
+
+    no_disp = df.filter(pl.col("no_disponible")).row(0, named=True)
+    assert no_disp["vacia"] is False and no_disp["llena"] is False  # fuera de servicio
+    assert set(df["tipo"]) == {"FIXED", "VIRTUAL"}
+
+
+def test_silver_bicimad_vacia_y_llena():
+    base = {
+        "capturado_en": "2026-12-13T08:00:00.000000",
+        "nombre": "x",
+        "numero": "1",
+        "direccion": "",
+        "tipo": "FIXED",
+        "activa": True,
+        "no_disponible": False,
+        "total_bases": 20,
+        "reservas": 0,
+        "ocupacion_nivel": 0,
+        "lat": 40.4,
+        "lon": -3.7,
+    }
+    df = silver_bicimad.to_dataframe(
+        [
+            {**base, "id": 1, "bicis_disponibles": 0, "huecos_libres": 20},
+            {**base, "id": 2, "bicis_disponibles": 20, "huecos_libres": 0},
+        ]
+    )
+    assert df["vacia"].to_list() == [True, False]
+    assert df["llena"].to_list() == [False, True]
+    assert df["ocupacion_pct"].to_list() == [0.0, 100.0]
