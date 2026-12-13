@@ -1,6 +1,7 @@
 """Bronze -> silver para calidad del aire: formato largo, timestamp y deduplicado."""
 
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 import polars as pl
 
@@ -25,7 +26,8 @@ SCHEMA = pl.Schema(
 )
 
 
-def to_dataframe(records: list[dict]) -> pl.DataFrame:
+def to_dataframe(records: list[dict], now: datetime | None = None) -> pl.DataFrame:
+    now = now or datetime.now(ZoneInfo("Europe/Madrid"))
     if not records:
         return pl.DataFrame(schema=SCHEMA)
     df = pl.DataFrame(records)
@@ -35,8 +37,15 @@ def to_dataframe(records: list[dict]) -> pl.DataFrame:
         + pl.duration(hours=pl.col("hora"))
     ).dt.replace_time_zone("Europe/Madrid", ambiguous="earliest", non_existent="null")
     return (
-        df.with_columns(medido_en.alias("medido_en"))
-        .with_columns(pl.col("medido_en").dt.strftime("%Y-%m-%d").alias("fecha"))
+        df.with_columns(
+            medido_en.alias("medido_en"),
+            # La fecha es la del día medido (H24 = 24:00 sigue siendo de ese día)
+            pl.date(pl.col("anio"), pl.col("mes"), pl.col("dia"))
+            .dt.strftime("%Y-%m-%d")
+            .alias("fecha"),
+        )
+        # La API rellena las horas aún no medidas con 0 y flag N: no son datos reales
+        .filter(pl.col("medido_en") <= now)
         .select(list(SCHEMA))
         .cast({k: v for k, v in SCHEMA.items() if k != "medido_en"})
         # Cada descarga trae el día completo hasta la hora actual: nos quedamos con el último

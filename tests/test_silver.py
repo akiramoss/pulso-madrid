@@ -38,3 +38,29 @@ def test_silver_calidad_aire(settings, fixture_bytes):
     assert silver_aire.build(date(2026, 12, 13), settings) == 4
     df = pl.read_delta(str(settings.silver_dir / "calidad_aire"))
     assert set(df["contaminante"]) == {"NO2", "PM10"}
+
+
+def test_calidad_aire_descarta_horas_futuras_y_h24_mismo_dia():
+    from zoneinfo import ZoneInfo
+
+    base = {
+        "codigo_estacion": "28079004",
+        "magnitud": 8,
+        "contaminante": "NO2",
+        "anio": 2026,
+        "mes": 12,
+        "dia": 13,
+    }
+    records = [
+        {**base, "hora": 10, "valor": 30.0, "valido": True},
+        {**base, "hora": 24, "valor": 25.0, "valido": True},
+        {**base, "hora": 23, "valor": 0.0, "valido": False},
+    ]
+    # A las 22:30 la hora 23 (22-23h) aún no se ha cerrado; la 24 tampoco
+    now = datetime(2026, 12, 13, 22, 30, tzinfo=ZoneInfo("Europe/Madrid"))
+    df = silver_aire.to_dataframe(records, now=now)
+    assert df["valor"].to_list() == [30.0]
+    # Con el día terminado, H24 cuenta como del día 13
+    later = datetime(2026, 12, 14, 1, 0, tzinfo=ZoneInfo("Europe/Madrid"))
+    df = silver_aire.to_dataframe(records[:2], now=later)
+    assert set(df["fecha"]) == {"2026-12-13"}

@@ -30,8 +30,9 @@ SOURCE = "trafico"
 URL = "https://informo.madrid.es/informo/tmadrid/pm.xml"
 EXT = "xml"
 
-# nivelServicio: 0 fluido, 1 lento, 2 retenciones, 3 congestión
-NIVEL_SERVICIO = {0: "fluido", 1: "lento", 2: "retenciones", 3: "congestion"}
+# nivelServicio: 0 fluido, 1 lento, 2 retenciones, 3 congestión.
+# -1 no está documentado; en los datos reales aparece en sensores sin medición.
+NIVEL_SERVICIO = {-1: "sin_datos", 0: "fluido", 1: "lento", 2: "retenciones", 3: "congestion"}
 
 _NUMERIC_FIELDS = {
     "intensidad",
