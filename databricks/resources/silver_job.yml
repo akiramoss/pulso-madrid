@@ -1,0 +1,13 @@
+# Job de ejemplo: crea notebooks/01_silver_trafico.py antes de desplegarlo
+resources:
+  jobs:
+    silver_job:
+      name: pulso-silver
+      schedule:
+        quartz_cron_expression: "0 7 * * * ?"   # cada hora, minuto 7
+        timezone_id: Europe/Madrid
+        pause_status: PAUSED
+      tasks:
+        - task_key: silver_trafico
+          notebook_task:
+            notebook_path: ../notebooks/01_silver_trafico.py

@@ -1,0 +1,16 @@
+{
+  "code": "00",
+  "description": "Data recovered OK",
+  "data": [
+    {
+      "id": 1, "number": "1a", "name": "Puerta del Sol A", "activate": 1,
+      "dock_bikes": 7, "free_bases": 15, "total_bases": 24, "light": 1,
+      "geometry": {"type": "Point", "coordinates": [-3.7018, 40.4172]}
+    },
+    {
+      "id": 2, "number": "1b", "name": "Puerta del Sol B", "activate": 0,
+      "dock_bikes": 0, "free_bases": 24, "total_bases": 24, "light": 0,
+      "geometry": {"type": "Point", "coordinates": [-3.7016, 40.4170]}
+    }
+  ]
+}

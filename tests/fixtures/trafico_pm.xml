@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pms>
+  <fecha_hora>13/12/2026 09:05:00</fecha_hora>
+  <pm>
+    <idelem>3409</idelem>
+    <descripcion>Pº Castellana S-N - Pl. Cibeles - Recoletos</descripcion>
+    <accesoAsociado>4101</accesoAsociado>
+    <intensidad>1240</intensidad>
+    <ocupacion>12</ocupacion>
+    <carga>45</carga>
+    <nivelServicio>1</nivelServicio>
+    <intensidadSat>3000</intensidadSat>
+    <error>N</error>
+    <subarea>4504</subarea>
+    <st_x>441364,23</st_x>
+    <st_y>4474470,51</st_y>
+  </pm>
+  <pm>
+    <idelem>6823</idelem>
+    <descripcion>M-30 Calle 30 Puente de Segovia</descripcion>
+    <intensidad>3100</intensidad>
+    <ocupacion>28</ocupacion>
+    <carga>78</carga>
+    <nivelServicio>3</nivelServicio>
+    <velocidad>22</velocidad>
+    <error>N</error>
+    <st_x>438617,5</st_x>
+    <st_y>4473987,9</st_y>
+  </pm>
+  <pm>
+    <idelem>1001</idelem>
+    <descripcion>Sensor con error</descripcion>
+    <intensidad></intensidad>
+    <ocupacion>0</ocupacion>
+    <carga>0</carga>
+    <nivelServicio>0</nivelServicio>
+    <error>S</error>
+    <st_x>440000,0</st_x>
+    <st_y>4475000,0</st_y>
+  </pm>
+</pms>

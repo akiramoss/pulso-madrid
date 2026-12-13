@@ -1,0 +1,15 @@
+{
+  "records": [
+    {
+      "PROVINCIA": "28", "MUNICIPIO": "79", "ESTACION": "4", "MAGNITUD": "8",
+      "PUNTO_MUESTREO": "28079004_8_8", "ANO": "2026", "MES": "12", "DIA": "13",
+      "H01": "31", "V01": "V", "H02": "28", "V02": "V", "H03": "40", "V03": "N",
+      "H04": "", "V04": "N"
+    },
+    {
+      "PROVINCIA": "28", "MUNICIPIO": "79", "ESTACION": "8", "MAGNITUD": "10",
+      "PUNTO_MUESTREO": "28079008_10_49", "ANO": "2026", "MES": "12", "DIA": "13",
+      "H01": "12,5", "V01": "V"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Secretos
+.env
+.env.*
+!.env.example
+
+# Data lake local (nunca al repo)
+data/*
+!data/.gitkeep
+
+# Dagster
+.dagster/
+dagster_home/
+tmp*/
+
+# Databricks
+.databricks/
+
+# IDE / SO
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db

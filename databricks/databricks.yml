@@ -1,0 +1,13 @@
+# Esqueleto de Databricks Asset Bundle (fase 3). Rellena el host al crear tu workspace.
+bundle:
+  name: pulso-madrid
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://<tu-workspace>.cloud.databricks.com
