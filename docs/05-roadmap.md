@@ -14,7 +14,7 @@ Cada tarea = una rama (`feat/...`) y un PR. Marca las casillas a medida que avan
 - [x] Primera ingesta real de tráfico y aire; parsers verificados con datos reales (ajustes: horas futuras en aire, `nivelServicio = -1`)
 - [ ] Guardar un fichero real de cada fuente como fixture nuevo en `tests/fixtures/`
 - [ ] Activar los schedules en Dagster y dejarlo corriendo 2-3 días
-- [ ] `feat/backfill-trafico`: descargar 3-6 meses del histórico de tráfico (CSV mensual) a bronze y procesar a silver
+- [~] `feat/backfill-trafico` (en curso): código y tests listos (`pulso backfill trafico --desde AAAA-MM`). Pendiente: primera ejecución real, ADR 0005 (tabla aparte `trafico_15min`), docs 03/04 y README
 - [ ] `feat/backfill-aire`: ídem con los datos horarios de calidad del aire
 - [ ] `feat/data-quality`: checks de la sección de calidad en `docs/04` (empezar con asserts en Polars; luego probar Great Expectations o Pandera)
 

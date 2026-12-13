@@ -1,0 +1,27 @@
+{
+ "success": true,
+ "result": {
+  "resources": [
+   {
+    "format": "ZIP",
+    "description": "Histórico de datos del tráfico. Marzo 2024",
+    "url": "https://datos.madrid.es/dataset/208627-0-transporte-ptomedida-historico/resource/208627-60-transporte-ptomedida-historico-zip/download/208627-60-transporte-ptomedida-historico-zip.zip"
+   },
+   {
+    "format": "ZIP",
+    "description": "Histórico de datos del tráfico. Noviembre 2026",
+    "url": "https://datos.madrid.es/dataset/208627-0-transporte-ptomedida-historico/resource/208627-163-transporte-ptomedida-historico/download/11-2026.zip"
+   },
+   {
+    "format": "ZIP",
+    "description": "",
+    "url": "https://datos.madrid.es/dataset/208627-0-transporte-ptomedida-historico/resource/208627-156-transporte-ptomedida-historico/download/04-2026.zip"
+   },
+   {
+    "format": "PDF",
+    "description": "Estructura del fichero",
+    "url": "https://datos.madrid.es/dataset/208627-0-transporte-ptomedida-historico/resource/208627-81-transporte-ptomedida-historico/download/doc.pdf"
+   }
+  ]
+ }
+}

@@ -10,6 +10,7 @@ Principios:
 
 import hashlib
 import json
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -89,6 +90,49 @@ class BronzeWriter:
             f.write(json.dumps(asdict(record), ensure_ascii=False) + "\n")
 
         log.info("bronze_written", source=source, path=record.path, bytes=len(payload))
+        return record
+
+    def write_stream(
+        self,
+        source: str,
+        chunks: Iterable[bytes],
+        *,
+        url: str,
+        partition: str,
+        filename: str,
+    ) -> BronzeRecord:
+        """Guarda un fichero grande trozo a trozo (sin cargarlo entero en memoria).
+
+        Para cargas históricas: el particionado lo decide quien llama (p. ej. mes=2026-11)
+        porque la fecha de ingesta no dice nada útil de un fichero de hace años.
+        """
+        fetched_at = datetime.now(UTC)
+        target_dir = self.bronze_dir / source / partition
+        target_dir.mkdir(parents=True, exist_ok=True)
+        path = target_dir / filename
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        digest = hashlib.sha256()
+        size = 0
+        with tmp.open("wb") as f:
+            for chunk in chunks:
+                f.write(chunk)
+                digest.update(chunk)
+                size += len(chunk)
+        tmp.replace(path)
+
+        record = BronzeRecord(
+            source=source,
+            url=url,
+            path=path.as_posix(),
+            sha256=digest.hexdigest(),
+            size_bytes=size,
+            fetched_at=fetched_at.isoformat(),
+        )
+        manifest = self._manifest_path(source)
+        manifest.parent.mkdir(parents=True, exist_ok=True)
+        with manifest.open("a", encoding="utf-8") as m:
+            m.write(json.dumps(asdict(record), ensure_ascii=False) + "\n")
+        log.info("bronze_written", source=source, path=record.path, bytes=size)
         return record
 
     def files_for_local_day(self, source: str, day: date) -> list[Path]:

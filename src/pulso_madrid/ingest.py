@@ -1,6 +1,7 @@
 """Casos de uso de ingesta: descargar una fuente y guardarla en bronze."""
 
 from collections.abc import Callable
+from pathlib import Path
 
 import httpx
 
@@ -8,7 +9,8 @@ from pulso_madrid.bronze import BronzeRecord, BronzeWriter
 from pulso_madrid.config import Settings, get_settings
 from pulso_madrid.http import fetch, make_client
 from pulso_madrid.logging import get_logger
-from pulso_madrid.sources import calidad_aire, emt, trafico
+from pulso_madrid.sources import calidad_aire, emt, trafico, trafico_historico
+from pulso_madrid.sources.trafico_historico import Mes
 
 log = get_logger(__name__)
 
@@ -57,6 +59,46 @@ def ingest_emt_llegadas(settings: Settings | None = None) -> list[BronzeRecord]:
                 writer.write(emt.SOURCE_BUS, payload, url=url, ext="json", skip_duplicates=False)
             )
     return records
+
+
+def catalogo_trafico_historico(settings: Settings | None = None) -> dict[Mes, str]:
+    """Meses disponibles en el catálogo y la URL de cada ZIP."""
+    s = settings or get_settings()
+    with make_client(s) as client:
+        resp = fetch(client, "GET", trafico_historico.CATALOG_URL)
+    return trafico_historico.parse_catalogo(resp.json())
+
+
+def ruta_bronze_historico(mes: Mes, settings: Settings) -> Path:
+    return (
+        settings.bronze_dir
+        / trafico_historico.SOURCE
+        / f"mes={mes}"
+        / f"{mes.mes:02d}-{mes.anio:04d}.zip"
+    )
+
+
+def ingest_trafico_historico(
+    mes: Mes, url: str, settings: Settings | None = None, *, force: bool = False
+) -> BronzeRecord | None:
+    """Descarga el ZIP de un mes a bronze. Si ya existe, no lo vuelve a bajar (idempotente)."""
+    s = settings or get_settings()
+    destino = ruta_bronze_historico(mes, s)
+    if destino.exists() and not force:
+        log.info("bronze_ya_descargado", source=trafico_historico.SOURCE, mes=str(mes))
+        return None
+
+    writer = BronzeWriter(s.bronze_dir)
+    # Ficheros de ~90 MB: timeout amplio y descarga en streaming
+    with make_client(s) as client, client.stream("GET", url, timeout=300) as resp:
+        resp.raise_for_status()
+        return writer.write_stream(
+            trafico_historico.SOURCE,
+            resp.iter_bytes(chunk_size=1 << 20),
+            url=url,
+            partition=f"mes={mes}",
+            filename=destino.name,
+        )
 
 
 INGESTORS: dict[str, Callable[[Settings | None], list[BronzeRecord]]] = {
