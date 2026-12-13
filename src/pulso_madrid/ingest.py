@@ -31,12 +31,7 @@ def ingest_calidad_aire(settings: Settings | None = None) -> list[BronzeRecord]:
 
 
 def _emt_client(client: httpx.Client, s: Settings) -> emt.EMTClient:
-    if not s.emt_enabled:
-        raise RuntimeError(
-            "Faltan credenciales EMT: define PULSO_EMT_CLIENT_ID y PULSO_EMT_PASSKEY en .env"
-        )
-    assert s.emt_client_id and s.emt_passkey
-    return emt.EMTClient(client, s.emt_client_id, s.emt_passkey.get_secret_value())
+    return emt.EMTClient(client, s.emt_login_headers())
 
 
 def ingest_bicimad(settings: Settings | None = None) -> list[BronzeRecord]:
