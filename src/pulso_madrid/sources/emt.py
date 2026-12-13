@@ -4,7 +4,8 @@ Requiere registrarse en https://mobilitylabs.emtmadrid.es y crear una aplicació
 obtener X-ClientId y passKey. Swagger oficial: https://apidocs.emtmadrid.es
 
 Flujo:
-1. GET /v1/mobilitylabs/user/login/ con cabeceras X-ClientId y passKey -> accessToken
+1. GET /v1/mobilitylabs/user/login/ con cabeceras X-ClientId + passKey (de la app) o
+   email + password (de la cuenta) -> accessToken
 2. Resto de llamadas con cabecera accessToken.
 
 ⚠️ Comprueba las rutas exactas en el Swagger antes de la primera ejecución: la EMT
@@ -35,19 +36,24 @@ class EMTAuthError(RuntimeError):
 
 
 class EMTClient:
-    def __init__(self, client: httpx.Client, client_id: str, passkey: str) -> None:
+    def __init__(self, client: httpx.Client, login_headers: dict[str, str]) -> None:
         self._client = client
-        self._client_id = client_id
-        self._passkey = passkey
+        self._login_headers = login_headers
         self._token: str | None = None
 
     def login(self) -> str:
-        resp = fetch(
-            self._client,
-            "GET",
-            BASE_URL + LOGIN_PATH,
-            headers={"X-ClientId": self._client_id, "passKey": self._passkey},
-        )
+        try:
+            resp = fetch(
+                self._client,
+                "GET",
+                BASE_URL + LOGIN_PATH,
+                headers=self._login_headers,
+            )
+        except httpx.HTTPStatusError as exc:
+            # Mostrar el motivo que da la EMT (credenciales, app no activada...)
+            raise EMTAuthError(
+                f"Login EMT rechazado ({exc.response.status_code}): {exc.response.text[:300]}"
+            ) from None
         body = resp.json()
         try:
             self._token = body["data"][0]["accessToken"]

@@ -1,0 +1,4 @@
+# Finales de línea LF en todo el repo (evita diffs falsos entre Windows y Linux)
+* text=auto eol=lf
+*.png binary
+*.zip binary
